@@ -8,27 +8,40 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/nav.css">
 </head>
 <body>
   <header>
-    <nav class="nav">
+    <nav class="nav" aria-label="Primary">
       <a href="../index.html" class="nav-logo"><span class="accent">PB</span> PROJECT BASELINE</a>
       <div class="nav-links">
         <a href="../index.html">Home</a>
         <a href="../about.html">About</a>
-        <a href="../work.html" class="active">Work</a>
+        <div class="nav-dropdown">
+          <a href="https://ai.project-baseline.com" target="_blank" rel="noopener">AI</a>
+          <div class="dropdown-menu">
+            <a href="https://ai.project-baseline.com" target="_blank" rel="noopener">AI Implementation</a>
+            <div class="dropdown-divider"></div>
+            <a href="../programs/">For Program Partners</a>
+          </div>
+        </div>
+        <a href="../work.html">Work</a>
         <div class="nav-dropdown">
           <a href="../services.html">Services</a>
           <div class="dropdown-menu">
             <a href="../services.html">All Services</a>
             <div class="dropdown-divider"></div>
+            <a href="../approach/">Our Approach</a>
             <a href="https://nonprofit.project-baseline.com" target="_blank" rel="noopener">Nonprofit Consulting</a>
-            <a href="https://ai.project-baseline.com" target="_blank" rel="noopener">AI Implementation</a>
           </div>
         </div>
         <a href="../contact.html" class="nav-cta">Start a Project</a>
       </div>
-      <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+      <button class="nav-toggle" type="button" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </nav>
   </header>
 
@@ -127,6 +140,8 @@
       </div>
     </div>
   </footer>
+
+  <script src="../js/nav.js"></script>
 
   <script src="../js/main.js"></script>
 </body>

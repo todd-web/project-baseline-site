@@ -38,18 +38,7 @@
 
   // -- loader + header brand
   $("#loaderBrand").innerHTML = brandMarkup(cfg.brand.name);
-  $("#headerLogo").innerHTML = brandMarkup(cfg.brand.name);
-
-  // -- header nav + cta
-  var navEl = $("#headerNav");
-  cfg.header.links.forEach(function (l) {
-    var a = document.createElement("a");
-    a.href = l.href; a.textContent = l.label;
-    navEl.appendChild(a);
-  });
-  var ctaEl = $("#headerCta");
-  ctaEl.textContent = cfg.header.cta.label;
-  ctaEl.href = cfg.header.cta.href;
+  // header: the shared site nav (../css/nav.css + ../js/nav.js)
 
   // -- poster (first paint + reduced-motion still)
   var poster = $("#stagePoster");
@@ -239,7 +228,6 @@
 
       var docH = document.documentElement.scrollHeight - window.innerHeight;
       scrollFill.style.width = (docH > 0 ? (y / docH) * 100 : 0) + "%";
-      header.classList.toggle("is-solid", y > window.innerHeight * 0.55);
       if (y > 60) cue.classList.add("is-gone");
 
       targetP = Math.max(0, Math.min(1, (y - geom.top) / geom.span));
@@ -282,13 +270,8 @@
   }
 
   /* ----------------------------------------------------------
-     5. HEADER  ::  mobile menu + smooth anchor scroll
+     5. SMOOTH ANCHOR SCROLL  (menu behaviour lives in ../js/nav.js)
      ---------------------------------------------------------- */
-  var menuBtn = $("#menuBtn");
-  var nav = $("#headerNav");
-  menuBtn.addEventListener("click", function () {
-    nav.classList.toggle("is-open");
-  });
   document.addEventListener("click", function (e) {
     var a = e.target.closest("a[href^='#']");
     if (!a) return;
@@ -297,7 +280,6 @@
     var dest = document.querySelector(id);
     if (!dest) return;
     e.preventDefault();
-    nav.classList.remove("is-open");
     dest.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   });
 })();

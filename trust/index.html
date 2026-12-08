@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; font-size: 16px; scroll-padding-top: 80px; }
+    html { scroll-behavior: smooth; font-size: 16px; scroll-padding-top: 90px; }
     body {
       font-family: 'Montserrat', sans-serif;
       color: #333;
@@ -35,16 +35,8 @@
     }
     .skip-link:focus { top: 0; }
 
-    /* Nav */
-    .nav {
-      background: #fff; border-bottom: 1px solid #eee; padding: 16px 24px;
-      position: sticky; top: 0; z-index: 100;
-    }
-    .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.05em; color: #1A1A1A; }
-    .logo .accent { color: #E31B23; }
-    .nav-links { display: flex; gap: 24px; font-size: 0.9rem; }
-    .nav-links a { color: #555; }
+    /* Nav: shared, see /css/nav.css. Fixed bar, so the page starts below it. */
+    body { padding-top: var(--pb-nav-h, 70px); }
 
     /* Hero */
     .hero { background: linear-gradient(180deg, #fafafa 0%, #fff 100%); padding: 80px 24px 60px; border-bottom: 1px solid #eee; }
@@ -146,7 +138,6 @@
 
     /* Mobile */
     @media (max-width: 768px) {
-      .nav-links { display: none; }
       .hero { padding: 48px 20px 40px; }
       section.content { padding: 48px 20px; }
       .jump-nav { font-size: 0.78rem; gap: 6px 10px; }
@@ -164,24 +155,41 @@
       a::after { content: " (" attr(href) ")"; font-size: 0.7rem; color: #666; }
     }
   </style>
+  <link rel="stylesheet" href="/css/nav.css">
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
 
-  <nav class="nav">
-    <div class="nav-inner">
-      <a href="/" class="logo"><span class="accent">PB</span> PROJECT BASELINE</a>
-      <div class="nav-links">
-        <a href="/">Home</a>
-        <a href="/about.html">About</a>
-        <a href="/work.html">Work</a>
-        <a href="/services.html">Services</a>
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="/trust" style="color: #E31B23; font-weight: 600;">Trust</a>
-        <a href="/contact.html">Contact</a>
+  <nav class="nav" aria-label="Primary">
+    <a href="/" class="nav-logo"><span class="accent">PB</span> PROJECT BASELINE</a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <div class="nav-dropdown">
+        <a href="https://ai.project-baseline.com" target="_blank" rel="noopener">AI</a>
+        <div class="dropdown-menu">
+          <a href="https://ai.project-baseline.com" target="_blank" rel="noopener">AI Implementation</a>
+          <div class="dropdown-divider"></div>
+          <a href="/programs/">For Program Partners</a>
+        </div>
       </div>
+      <a href="/work.html">Work</a>
+      <div class="nav-dropdown">
+        <a href="/services.html">Services</a>
+        <div class="dropdown-menu">
+          <a href="/services.html">All Services</a>
+          <div class="dropdown-divider"></div>
+          <a href="/approach/">Our Approach</a>
+          <a href="https://nonprofit.project-baseline.com" target="_blank" rel="noopener">Nonprofit Consulting</a>
+        </div>
+      </div>
+      <a href="/contact.html" class="nav-cta">Start a Project</a>
     </div>
+    <button class="nav-toggle" type="button" aria-label="Open menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </nav>
 
   <header class="hero" id="top">
@@ -493,5 +501,6 @@
     </div>
     <div class="footer-meta">Project Baseline Inc. | Last updated May 22, 2026 | Version 1.0</div>
   </footer>
+  <script src="/js/nav.js"></script>
 </body>
 </html>

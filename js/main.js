@@ -118,34 +118,6 @@
     update();
   }
 
-  // ===== MOBILE NAV TOGGLE =====
-  function initNav() {
-    var toggle = document.querySelector('.nav-toggle');
-    var links = document.querySelector('.nav-links');
-    if (toggle && links) {
-      toggle.addEventListener('click', function() {
-        links.classList.toggle('open');
-        toggle.classList.toggle('active');
-      });
-    }
-  }
-
-  // ===== ACTIVE NAV LINK =====
-  function initActiveNav() {
-    var currentPage = window.location.pathname.split('/').pop() || 'index.html';
-    var navLinks = document.querySelectorAll('.nav-links > a:not(.nav-cta), .nav-dropdown > a');
-    navLinks.forEach(function(link) {
-      var href = link.getAttribute('href');
-      if (!href) return;
-      var linkPage = href.split('/').pop();
-      if (linkPage === currentPage || (currentPage === '' && linkPage === 'index.html')) {
-        link.classList.add('active');
-      } else {
-        link.classList.remove('active');
-      }
-    });
-  }
-
   // ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
   function initSmoothScroll() {
     document.querySelectorAll('a[href^="#"]').forEach(function(link) {
@@ -178,8 +150,7 @@
 
   // ===== INIT ALL =====
   document.addEventListener('DOMContentLoaded', function() {
-    initNav();
-    initActiveNav();
+    // nav toggle + active state: js/nav.js
     initReveals();
     initCounters();
     initMethodology();

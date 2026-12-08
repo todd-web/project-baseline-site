@@ -8,6 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/nav.css">
   <style>
     .ladder { display: grid; gap: 20px; counter-reset: rung; }
     .rung {
@@ -96,7 +97,7 @@
 
   <!-- ===== NAVIGATION ===== -->
   <header>
-    <nav class="nav">
+    <nav class="nav" aria-label="Primary">
       <a href="../index.html" class="nav-logo"><span class="accent">PB</span> PROJECT BASELINE</a>
       <div class="nav-links">
         <a href="../index.html">Home</a>
@@ -106,14 +107,22 @@
           <div class="dropdown-menu">
             <a href="https://ai.project-baseline.com" target="_blank" rel="noopener">AI Implementation</a>
             <div class="dropdown-divider"></div>
-            <a href="index.html" class="active">For Program Partners</a>
+            <a href="../programs/">For Program Partners</a>
           </div>
         </div>
         <a href="../work.html">Work</a>
-        <a href="../services.html">Services</a>
-        <a href="../contact.html" class="nav-cta">Start a Conversation</a>
+        <div class="nav-dropdown">
+          <a href="../services.html">Services</a>
+          <div class="dropdown-menu">
+            <a href="../services.html">All Services</a>
+            <div class="dropdown-divider"></div>
+            <a href="../approach/">Our Approach</a>
+            <a href="https://nonprofit.project-baseline.com" target="_blank" rel="noopener">Nonprofit Consulting</a>
+          </div>
+        </div>
+        <a href="../contact.html" class="nav-cta">Start a Project</a>
       </div>
-      <button class="nav-toggle" aria-label="Toggle navigation">
+      <button class="nav-toggle" type="button" aria-label="Open menu">
         <span></span>
         <span></span>
         <span></span>
@@ -288,6 +297,8 @@
       </div>
     </div>
   </footer>
+
+  <script src="../js/nav.js"></script>
 
   <script src="../js/main.js"></script>
 

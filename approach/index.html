@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/cinematic.css">
+  <link rel="stylesheet" href="../css/nav.css">
 </head>
 <body>
 
@@ -31,14 +32,37 @@
   <div class="scrollbar" id="scrollbar" aria-hidden="true"><span id="scrollbarFill"></span></div>
 
   <!-- ============ FIXED HEADER ============ -->
-  <header class="site-header" id="header">
-    <a class="site-header__logo" id="headerLogo" href="#top" aria-label="Home"></a>
-    <nav class="site-header__nav" id="headerNav" aria-label="Primary"></nav>
-    <a class="site-header__cta" id="headerCta" href="#contact"></a>
-    <button class="site-header__menu" id="menuBtn" aria-label="Open menu">
-      <span></span><span></span><span></span>
+  <nav class="nav" id="header" aria-label="Primary">
+    <a href="../index.html" class="nav-logo"><span class="accent">PB</span> PROJECT BASELINE</a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <div class="nav-dropdown">
+        <a href="https://ai.project-baseline.com" target="_blank" rel="noopener">AI</a>
+        <div class="dropdown-menu">
+          <a href="https://ai.project-baseline.com" target="_blank" rel="noopener">AI Implementation</a>
+          <div class="dropdown-divider"></div>
+          <a href="../programs/">For Program Partners</a>
+        </div>
+      </div>
+      <a href="../work.html">Work</a>
+      <div class="nav-dropdown">
+        <a href="../services.html">Services</a>
+        <div class="dropdown-menu">
+          <a href="../services.html">All Services</a>
+          <div class="dropdown-divider"></div>
+          <a href="../approach/">Our Approach</a>
+          <a href="https://nonprofit.project-baseline.com" target="_blank" rel="noopener">Nonprofit Consulting</a>
+        </div>
+      </div>
+      <a href="../contact.html" class="nav-cta">Start a Project</a>
+    </div>
+    <button class="nav-toggle" type="button" aria-label="Open menu">
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
-  </header>
+  </nav>
 
   <!-- ============ CINEMATIC STAGE (fixed, scroll-scrubbed frames) ============ -->
   <div class="stage" id="stage" aria-hidden="true">
@@ -81,5 +105,6 @@
 
   <script src="assets/js/site.config.js"></script>
   <script src="assets/js/cinematic.js"></script>
+  <script src="../js/nav.js"></script>
 </body>
 </html>

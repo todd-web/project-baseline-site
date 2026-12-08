@@ -8,6 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/nav.css">
   <style>
     /* v2 additions only. Nothing here overrides existing site rules. */
     .lead-service {
@@ -114,10 +115,10 @@
 
   <!-- ===== NAVIGATION ===== -->
   <header>
-    <nav class="nav">
+    <nav class="nav" aria-label="Primary">
       <a href="index.html" class="nav-logo"><span class="accent">PB</span> PROJECT BASELINE</a>
       <div class="nav-links">
-        <a href="index.html" class="active">Home</a>
+        <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <div class="nav-dropdown">
           <a href="https://ai.project-baseline.com" target="_blank" rel="noopener">AI</a>
@@ -139,7 +140,7 @@
         </div>
         <a href="contact.html" class="nav-cta">Start a Project</a>
       </div>
-      <button class="nav-toggle" aria-label="Toggle navigation">
+      <button class="nav-toggle" type="button" aria-label="Open menu">
         <span></span>
         <span></span>
         <span></span>
@@ -416,6 +417,8 @@
       </div>
     </div>
   </footer>
+
+  <script src="js/nav.js"></script>
 
   <script src="js/main.js"></script>
 
